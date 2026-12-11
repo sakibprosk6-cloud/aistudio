@@ -1,0 +1,33 @@
+{
+  "videos": [
+    {
+      "id": "vid_e076f4de501d1220",
+      "title": "গান",
+      "description": "খুব সুন্দর গান",
+      "videoUrl": "/uploads/videos/vid_1796887111526_caae8413.mp4",
+      "thumbnailUrl": "/uploads/videos/thumb_1796887111540_2e154162.jpg",
+      "published": true,
+      "views": 1,
+      "likes": 1,
+      "commentsCount": 1,
+      "createdAt": "2026-12-08T03:44:54.318Z",
+      "updatedAt": "2026-12-10T07:33:39.079Z"
+    }
+  ],
+  "likesMap": {
+    "vid_e076f4de501d1220": []
+  },
+  "comments": [
+    {
+      "id": "com_d12198d586498ca0",
+      "videoId": "vid_e076f4de501d1220",
+      "userId": "yr04IUPPm3QLKlhbacCU7nYTldG3",
+      "userName": "SK. SAKIBPRO모",
+      "userEmail": "sk.sakibpro1@gmail.com",
+      "userPhoto": "https://lh3.googleusercontent.com/a/ACg8ocKKP96XYnaR2oV5Y0v3SJ2tD15Bpcbq5JCGaTFyuzU81yR5dIM=s96-c",
+      "comment": "খুব ভালো",
+      "createdAt": "2026-12-08T03:46:31.415Z"
+    }
+  ],
+  "updatedAt": "2026-12-10T07:33:39.079Z"
+}

@@ -1,0 +1,17 @@
+node_modules/
+build/
+dist/
+builds/
+temp/
+hosted_sites/
+*.apk
+public/*.zip
+coverage/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+.firestore_quota_state.json
+cloudflare-config.json
+.firebase/

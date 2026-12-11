@@ -1,0 +1,49 @@
+{
+  "config": {
+    "targetBotSlot": "bot1",
+    "botName": "APK Converter Bot",
+    "botUsername": "",
+    "telegramBotId": "",
+    "serverName": "SAKIB Bot Cloud Server",
+    "serverProvider": "Cloud VPS",
+    "serverIpAddress": "",
+    "serverHostname": "",
+    "serverPort": "3000",
+    "serverLocation": "Singapore",
+    "operatingSystem": "Ubuntu 24.04 LTS",
+    "serverStatus": "Offline",
+    "serverType": "VPS",
+    "sshHost": "",
+    "sshPort": "22",
+    "sshUsername": "root",
+    "connectionStatus": "Disconnected",
+    "telegramApiUrl": "https://api.telegram.org",
+    "webhookUrl": "",
+    "webhookPort": "443",
+    "apiStatus": "Disconnected",
+    "sslCertificate": "Enabled",
+    "storageServer": "Local Server Disk",
+    "storagePath": "./workspace/bot_storage",
+    "maxFileSize": "50 MB",
+    "allowedFileTypes": ".html,.zip,.apk,.png,.jpg,.pdf,.js,.css",
+    "downloadPermission": "All Users",
+    "fileBackup": "Enabled",
+    "databaseType": "Firebase Firestore",
+    "databaseHost": "firestore.googleapis.com",
+    "databaseName": "sakib_bot_db",
+    "databaseUsername": "",
+    "updatedAt": "2026-11-21T06:09:57.207Z"
+  },
+  "secrets": {
+    "botToken": null,
+    "slotTokens": {
+      "bot1": null,
+      "bot2": null,
+      "bot3": null,
+      "bot4": null,
+      "bot5": null
+    },
+    "sshSecret": null,
+    "dbPassword": null
+  }
+}

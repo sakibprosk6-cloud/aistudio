@@ -1,0 +1,644 @@
+{
+  "entities": {
+    "Admin": {
+      "title": "Admin",
+      "description": "Administrator account with full control over bot settings and conversions",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Admin email address"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "superadmin"],
+          "description": "Role level"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO timestamp of creation"
+        }
+      },
+      "required": ["email", "role"]
+    },
+    "BotConfig": {
+      "title": "BotConfig",
+      "description": "Global bot settings, state, and defaults",
+      "type": "object",
+      "properties": {
+        "botName": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Display name of the Telegram bot"
+        },
+        "defaultAppName": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Default name applied to generated APKs"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["running", "stopped", "paused", "restarting"],
+          "description": "Current bot operational status"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["polling", "webhook"],
+          "description": "Telegram update transport mode"
+        },
+        "maintenanceMode": {
+          "type": "boolean",
+          "description": "Whether bot is in maintenance mode"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp of last settings update"
+        }
+      },
+      "required": ["botName", "defaultAppName", "status", "mode"]
+    },
+    "Conversion": {
+      "title": "Conversion",
+      "description": "Record of an APK conversion operation",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Unique conversion ID"
+        },
+        "appName": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Name given to the generated APK"
+        },
+        "siteUrl": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Target website URL converted to APK"
+        },
+        "fileName": {
+          "type": "string",
+          "maxLength": 255,
+          "description": "Name of generated APK file"
+        },
+        "fileSize": {
+          "type": "number",
+          "description": "File size in bytes"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Telegram or Web user ID"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["completed", "failed", "building"],
+          "description": "Conversion status"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Creation timestamp"
+        }
+      },
+      "required": ["id", "appName", "status", "createdAt"]
+    },
+    "TelegramUser": {
+      "title": "TelegramUser",
+      "description": "Registered Telegram user who interacted with the APK bot",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Telegram user ID string"
+        },
+        "chatId": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Telegram chat ID string"
+        },
+        "username": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Telegram @username"
+        },
+        "firstName": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "First name of user"
+        },
+        "buildCount": {
+          "type": "number",
+          "description": "Total APK builds completed by this user"
+        },
+        "lastActive": {
+          "type": "string",
+          "description": "Last interaction timestamp"
+        }
+      },
+      "required": ["userId", "chatId"]
+    },
+    "SystemLog": {
+      "title": "SystemLog",
+      "description": "System event and error audit log",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Log ID"
+        },
+        "level": {
+          "type": "string",
+          "enum": ["info", "warn", "error"],
+          "description": "Log severity level"
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Log message description"
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Subsystem source"
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "Timestamp of log event"
+        }
+      },
+      "required": ["id", "level", "message", "timestamp"]
+    },
+    "HostedWebsite": {
+      "title": "HostedWebsite",
+      "description": "Uploaded static website or HTML file hosted live with custom slug and short link",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Unique website deployment ID"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Display/link name of the website"
+        },
+        "originalFileName": {
+          "type": "string",
+          "maxLength": 255,
+          "description": "Original uploaded HTML or ZIP file name"
+        },
+        "slug": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Custom URL slug"
+        },
+        "shortCode": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Short link code"
+        },
+        "liveUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Primary live public URL"
+        },
+        "customUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Custom URL"
+        },
+        "shortUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Short link URL"
+        },
+        "cloudflareUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Cloudflare Pages or Worker live URL if deployed"
+        },
+        "cloudflareProjectName": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Cloudflare Pages project name"
+        },
+        "hostingProvider": {
+          "type": "string",
+          "enum": ["server", "cloudflare", "cloudflare+server"],
+          "description": "Active hosting provider"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["live", "deploying", "error"],
+          "description": "Current hosting status"
+        },
+        "fileCount": {
+          "type": "number",
+          "description": "Number of hosted static files"
+        },
+        "totalSizeBytes": {
+          "type": "number",
+          "description": "Total extracted size in bytes"
+        },
+        "visits": {
+          "type": "number",
+          "description": "Total live page views"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO timestamp of creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "ISO timestamp of last update"
+        }
+      },
+      "required": ["id", "name", "originalFileName", "slug", "status", "createdAt"]
+    },
+    "AdminSettings": {
+      "title": "AdminSettings",
+      "description": "Global administration and website settings",
+      "type": "object",
+      "properties": {
+        "siteName": {
+          "type": "string",
+          "description": "Website title and name"
+        },
+        "adminName": {
+          "type": "string",
+          "description": "Admin display name"
+        },
+        "adminEmail": {
+          "type": "string",
+          "format": "email",
+          "description": "Admin contact email for OTP"
+        },
+        "adminPasswordHash": {
+          "type": "string",
+          "description": "Salted hashed admin password"
+        },
+        "logoUrl": {
+          "type": "string",
+          "description": "Site and app icon URL"
+        },
+        "logoDataUrl": {
+          "type": "string",
+          "description": "Persisted compact base64 data URL of custom site logo"
+        },
+        "logoHidden": {
+          "type": "boolean",
+          "description": "Whether site logo has been deleted/hidden by admin"
+        },
+        "loginAttemptLimit": {
+          "type": "number",
+          "description": "Maximum failed login attempts"
+        },
+        "otpExpiryMinutes": {
+          "type": "number",
+          "description": "OTP lifespan in minutes"
+        },
+        "sessionTimeoutMinutes": {
+          "type": "number",
+          "description": "Session duration in minutes"
+        },
+        "googleSiteVerification": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Google Search Console verification token"
+        },
+        "seoDescription": {
+          "type": "string",
+          "maxLength": 320,
+          "description": "Custom SEO meta description for homepage"
+        },
+        "siteTagline": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Customizable tagline/subtitle for the website"
+        },
+        "announcementBanner": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Top live site announcement notice"
+        },
+        "announcementType": {
+          "type": "string",
+          "description": "Announcement visual style (emerald, cyan, amber, rose)"
+        },
+        "themeAccent": {
+          "type": "string",
+          "description": "Primary website accent color theme"
+        },
+        "footerText": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Customizable footer text"
+        },
+        "customSectionTitle": {
+          "type": "string",
+          "maxLength": 140,
+          "description": "Title of AI/Admin-created custom dashboard section"
+        },
+        "customSectionHtml": {
+          "type": "string",
+          "maxLength": 15000,
+          "description": "Sanitized HTML block rendered inside custom dashboard card"
+        },
+        "customCss": {
+          "type": "string",
+          "maxLength": 10000,
+          "description": "Sanitized live CSS overrides applied to the website"
+        },
+        "siteColorHex": {
+          "type": "string",
+          "maxLength": 16,
+          "description": "Active full-website CSS variable base HEX color"
+        },
+        "siteColorName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Bengali color name for the active website color"
+        },
+        "siteColorId": {
+          "type": "number",
+          "description": "1-based index of selected color from the 500 Bengali colors list"
+        },
+        "siteLanguage": {
+          "type": "string",
+          "enum": ["bn", "en"],
+          "description": "Active full-website language ('bn' for Bengali, 'en' for English)"
+        },
+        "passwordCustomized": {
+          "type": "boolean",
+          "description": "Whether admin has customized or reset the default password"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp of last update"
+        }
+      }
+    },
+    "AiChatSession": {
+      "title": "AiChatSession",
+      "description": "Saved multi-turn SAKIB AI chat conversation belonging to a user",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "model": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "messagesJson": {
+          "type": "string",
+          "maxLength": 600000
+        },
+        "updatedAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "maxLength": 64
+        }
+      },
+      "required": ["id", "userId", "title", "model", "updatedAt"]
+    },
+    "AiProject": {
+      "title": "AiProject",
+      "description": "Website, Android App, or Code Editor project created in SAKIB AI PRO",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "type": {
+          "type": "string",
+          "enum": ["website", "android", "code"]
+        },
+        "prompt": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "filesCount": {
+          "type": "number"
+        },
+        "filesJson": {
+          "type": "string",
+          "maxLength": 700000
+        },
+        "publishUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "githubUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "apkDownloadUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "updatedAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "maxLength": 64
+        }
+      },
+      "required": ["id", "userId", "name", "type", "createdAt"]
+    },
+    "AiSettings": {
+      "title": "AiSettings",
+      "description": "Global SAKIB AI PRO model configuration and daily usage quota limits",
+      "type": "object",
+      "properties": {
+        "defaultModel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "dailyLimitPerUser": {
+          "type": "number"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "systemPrompt": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "updatedAt": {
+          "type": "string",
+          "maxLength": 64
+        }
+      },
+      "required": ["defaultModel", "dailyLimitPerUser", "enabled"]
+    },
+    "PublishRecord": {
+      "title": "PublishRecord",
+      "description": "Deployment history for Netlify, GitHub, and live server hosting",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "projectName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "provider": {
+          "type": "string",
+          "enum": ["netlify", "github", "server"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["published", "failed"]
+        },
+        "liveUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "maxLength": 64
+        }
+      },
+      "required": ["id", "projectName", "provider", "status", "createdAt"]
+    },
+    "RegisteredUser": {
+      "title": "RegisteredUser",
+      "description": "Website user authenticated via Google Firebase Auth (Gmail Sign-In)",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "provider": {
+          "type": "string",
+          "enum": ["google.com"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "blocked"]
+        },
+        "loginCount": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "lastLoginAt": {
+          "type": "string",
+          "maxLength": 64
+        }
+      },
+      "required": ["uid", "displayName", "email", "provider", "status", "createdAt", "lastLoginAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": "Admin",
+      "description": "Admin access control collection"
+    },
+    "/admin_settings/{settingId}": {
+      "schema": "AdminSettings",
+      "description": "Admin and website customization settings"
+    },
+    "/bot_config/{configId}": {
+      "schema": "BotConfig",
+      "description": "Bot operational configurations"
+    },
+    "/conversions/{conversionId}": {
+      "schema": "Conversion",
+      "description": "APK conversion histories"
+    },
+    "/users/{userId}": {
+      "schema": "TelegramUser",
+      "description": "Telegram users list and stats"
+    },
+    "/logs/{logId}": {
+      "schema": "SystemLog",
+      "description": "System health and audit logs"
+    },
+    "/hosted_sites/{siteId}": {
+      "schema": "HostedWebsite",
+      "description": "Admin-uploaded hosted websites and custom/short links"
+    },
+    "/ai_chats/{chatId}": {
+      "schema": "AiChatSession",
+      "description": "User SAKIB AI PRO multi-turn chat sessions"
+    },
+    "/ai_projects/{projectId}": {
+      "schema": "AiProject",
+      "description": "User SAKIB AI PRO generated website, Android app, and code projects"
+    },
+    "/ai_settings/{settingId}": {
+      "schema": "AiSettings",
+      "description": "SAKIB AI PRO model and usage limit settings"
+    },
+    "/ai_publishes/{publishId}": {
+      "schema": "PublishRecord",
+      "description": "Netlify, GitHub, and server publish audit records"
+    },
+    "/registered_users/{uid}": {
+      "schema": "RegisteredUser",
+      "description": "Google/Gmail registered website users (one unique account per UID/Gmail)"
+    }
+  }
+}

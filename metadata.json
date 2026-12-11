@@ -1,0 +1,6 @@
+{
+  "name": "APK Converter Telegram Bot Studio",
+  "description": "Telegram Bot and Web Studio to convert HTML and ZIP files into Android APK packages with live build tracking and deployment guides.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

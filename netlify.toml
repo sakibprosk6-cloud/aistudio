@@ -1,0 +1,27 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/netlify/health"
+  to = "/.netlify/functions/health"
+  status = 200
+
+[[redirects]]
+  from = "/api/netlify/ai-chat"
+  to = "/.netlify/functions/ai-chat"
+  status = 200
+
+[[redirects]]
+  from = "/api/netlify/ai-build-website"
+  to = "/.netlify/functions/ai-build-website"
+  status = 200
+
+[[redirects]]
+  from = "/api/netlify/publish"
+  to = "/.netlify/functions/publish-netlify"
+  status = 200

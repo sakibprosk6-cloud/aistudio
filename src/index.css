@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+[data-theme-accent="cyan"] header {
+  border-bottom-color: rgba(34, 211, 238, 0.45);
+  background-color: rgba(8, 22, 34, 0.9);
+}
+[data-theme-accent="blue"] header {
+  border-bottom-color: rgba(59, 130, 246, 0.45);
+  background-color: rgba(10, 18, 38, 0.9);
+}
+[data-theme-accent="purple"] header {
+  border-bottom-color: rgba(168, 85, 247, 0.45);
+  background-color: rgba(20, 12, 36, 0.9);
+}
+[data-theme-accent="amber"] header {
+  border-bottom-color: rgba(245, 158, 11, 0.45);
+  background-color: rgba(28, 20, 10, 0.9);
+}
+[data-theme-accent="rose"] header {
+  border-bottom-color: rgba(244, 63, 94, 0.45);
+  background-color: rgba(30, 10, 20, 0.9);
+}
+
+[data-theme-accent="cyan"] {
+  background-image: radial-gradient(circle at top right, rgba(34, 211, 238, 0.14), transparent 55%),
+    radial-gradient(circle at bottom left, rgba(14, 165, 233, 0.1), transparent 50%);
+}
+[data-theme-accent="blue"] {
+  background-image: radial-gradient(circle at top right, rgba(59, 130, 246, 0.15), transparent 55%),
+    radial-gradient(circle at bottom left, rgba(99, 102, 241, 0.1), transparent 50%);
+}
+[data-theme-accent="purple"] {
+  background-image: radial-gradient(circle at top right, rgba(168, 85, 247, 0.16), transparent 55%),
+    radial-gradient(circle at bottom left, rgba(236, 72, 153, 0.1), transparent 50%);
+}
+[data-theme-accent="amber"] {
+  background-image: radial-gradient(circle at top right, rgba(245, 158, 11, 0.15), transparent 55%),
+    radial-gradient(circle at bottom left, rgba(249, 115, 22, 0.1), transparent 50%);
+}
+[data-theme-accent="rose"] {
+  background-image: radial-gradient(circle at top right, rgba(244, 63, 94, 0.16), transparent 55%),
+    radial-gradient(circle at bottom left, rgba(236, 72, 153, 0.1), transparent 50%);
+}
+
+[data-theme-accent="cyan"] footer { border-top-color: rgba(34, 211, 238, 0.3); }
+[data-theme-accent="blue"] footer { border-top-color: rgba(59, 130, 246, 0.3); }
+[data-theme-accent="purple"] footer { border-top-color: rgba(168, 85, 247, 0.3); }
+[data-theme-accent="amber"] footer { border-top-color: rgba(245, 158, 11, 0.3); }
+[data-theme-accent="rose"] footer { border-top-color: rgba(244, 63, 94, 0.3); }
+
+/* ================= FULL WEBSITE 500-COLOR CSS VARIABLE ENGINE ================= */
+html[data-site-color-active="true"],
+html[data-site-color-active="true"] body,
+html[data-site-color-active="true"] #root,
+html[data-site-color-active="true"] .min-h-screen {
+  background-color: var(--site-bg) !important;
+  color: var(--site-text) !important;
+  background-image:
+    radial-gradient(circle at top right, rgba(var(--site-primary-rgb), 0.22), transparent 52%),
+    radial-gradient(circle at bottom left, rgba(var(--site-primary-rgb), 0.14), transparent 48%) !important;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Header, Navigation Bar & Mobile Menu */
+html[data-site-color-active="true"] header {
+  background-color: var(--site-header-bg) !important;
+  border-bottom-color: var(--site-border) !important;
+  color: var(--site-text) !important;
+}
+html[data-site-color-active="true"] header > div:last-child {
+  background-color: var(--site-surface) !important;
+  border-top-color: var(--site-border) !important;
+}
+
+/* Footer */
+html[data-site-color-active="true"] footer {
+  background-color: var(--site-footer-bg) !important;
+  border-top-color: var(--site-border) !important;
+  color: var(--site-text-muted) !important;
+}
+
+/* Cards, Panels, Sidebars, Login Page, Admin Container & Popups */
+html[data-site-color-active="true"] main section,
+html[data-site-color-active="true"] main aside,
+html[data-site-color-active="true"] .min-h-screen > div[class*="bg-slate-900"],
+html[data-site-color-active="true"] main [class*="bg-slate-900"],
+html[data-site-color-active="true"] main [class*="bg-[#0B1220]"],
+html[data-site-color-active="true"] main [class*="bg-slate-950"]:not(input):not(textarea):not(select):not([data-swatch-true-color="true"]),
+html[data-site-color-active="true"] .fixed [class*="bg-slate-900"],
+html[data-site-color-active="true"] .fixed [class*="bg-slate-950"] {
+  background-color: var(--site-surface) !important;
+  border-color: var(--site-border) !important;
+}
+
+/* Popups & Modals */
+html[data-site-color-active="true"] [role="dialog"],
+html[data-site-color-active="true"] .fixed.inset-0 > div {
+  background-color: var(--site-popup-bg) !important;
+  border-color: var(--site-border) !important;
+  color: var(--site-text) !important;
+}
+
+/* Borders */
+html[data-site-color-active="true"] [class*="border-slate-"],
+html[data-site-color-active="true"] [class*="border-emerald-"],
+html[data-site-color-active="true"] [class*="border-cyan-"] {
+  border-color: var(--site-border) !important;
+}
+
+/* Input Fields, Selects, Textareas */
+html[data-site-color-active="true"] input:not([type="color"]):not([type="checkbox"]):not([type="radio"]),
+html[data-site-color-active="true"] textarea,
+html[data-site-color-active="true"] select {
+  background-color: var(--site-input-bg) !important;
+  border-color: var(--site-border) !important;
+  color: var(--site-text) !important;
+}
+html[data-site-color-active="true"] input::placeholder,
+html[data-site-color-active="true"] textarea::placeholder {
+  color: var(--site-text-muted) !important;
+  opacity: 0.75;
+}
+
+/* Primary Action Buttons & Active Controls */
+html[data-site-color-active="true"] button[type="submit"],
+html[data-site-color-active="true"] button[class*="bg-emerald-400"],
+html[data-site-color-active="true"] button[class*="bg-emerald-500"],
+html[data-site-color-active="true"] button[class*="bg-cyan-400"],
+html[data-site-color-active="true"] button[class*="from-emerald-"],
+html[data-site-color-active="true"] button[class*="from-[#2AABEE]"] {
+  background-color: var(--site-btn-bg) !important;
+  background-image: none !important;
+  border-color: var(--site-border) !important;
+  color: var(--site-btn-text) !important;
+}
+html[data-site-color-active="true"] button[type="submit"] *,
+html[data-site-color-active="true"] button[class*="bg-emerald-400"] *,
+html[data-site-color-active="true"] button[class*="bg-emerald-500"] *,
+html[data-site-color-active="true"] button[class*="bg-cyan-400"] *,
+html[data-site-color-active="true"] button[class*="from-emerald-"] *,
+html[data-site-color-active="true"] button[class*="from-[#2AABEE]"] * {
+  color: var(--site-btn-text) !important;
+  stroke: var(--site-btn-text) !important;
+}
+
+/* Secondary Navigation & Menu Buttons */
+html[data-site-color-active="true"] button:not([data-swatch-true-color="true"]):not([type="submit"]):not([class*="bg-emerald-400"]):not([class*="bg-emerald-500"]):not([class*="bg-cyan-400"]):not([class*="bg-rose-"]):not([class*="from-emerald-"]):not([class*="from-[#2AABEE]"]):not([data-color-control="true"]) {
+  border-color: var(--site-border);
+}
+
+/* Text & Typography across Login Gate, Dashboard, Admin Panel & Footer */
+html[data-site-color-active="true"] h1,
+html[data-site-color-active="true"] h2,
+html[data-site-color-active="true"] h3,
+html[data-site-color-active="true"] h4,
+html[data-site-color-active="true"] label,
+html[data-site-color-active="true"] .text-white {
+  color: var(--site-text) !important;
+}
+html[data-site-color-active="true"] [class*="text-slate-3"],
+html[data-site-color-active="true"] [class*="text-slate-4"],
+html[data-site-color-active="true"] [class*="text-slate-5"] {
+  color: var(--site-text-muted) !important;
+}
+html[data-site-color-active="true"] [class*="text-emerald-3"],
+html[data-site-color-active="true"] [class*="text-emerald-4"],
+html[data-site-color-active="true"] [class*="text-cyan-3"],
+html[data-site-color-active="true"] [class*="text-cyan-4"] {
+  color: var(--site-icon) !important;
+}
+
+/* Preserve 500 Color Picker True Swatch Preview Boxes */
+html[data-site-color-active="true"] [data-swatch-true-color="true"],
+html[data-site-color-active="true"] [data-swatch-true-color="true"] * {
+  transition: none;
+}
+html[data-site-color-active="true"] [data-swatch-true-color="true"] .text-white {
+  color: #ffffff !important;
+}
+
+/* Icons */
+html[data-site-color-active="true"] svg:not([data-swatch-icon="true"]) {
+  color: var(--site-icon);
+}
